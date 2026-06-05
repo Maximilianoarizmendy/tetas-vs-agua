@@ -290,6 +290,135 @@
             color: var(--tetas) !important;
         }
 
+        /* ========================
+           RESPONSIVE MÓVIL
+        ======================== */
+        @media (max-width: 768px) {
+
+            /* Reduce padding de las tarjetas */
+            .glass-box {
+                padding: 20px 18px;
+                border-radius: 16px;
+            }
+
+            /* Títulos más pequeños */
+            .reveal h1 {
+                font-size: 1.6em !important;
+                letter-spacing: -1px;
+            }
+
+            .reveal h2 {
+                font-size: 1.4em !important;
+                margin-bottom: 14px;
+            }
+
+            .reveal h3 {
+                font-size: 1em !important;
+            }
+
+            /* Textos generales */
+            .reveal p, .reveal ul li {
+                font-size: 0.82em !important;
+                line-height: 1.45;
+            }
+
+            /* Listas */
+            .reveal ul li {
+                margin: 7px 0;
+                padding: 10px 14px;
+                border-radius: 10px;
+                border-left-width: 4px;
+            }
+
+            /* Versus container en columna */
+            .versus-container {
+                flex-direction: column;
+                gap: 12px;
+                margin: 18px 0;
+            }
+
+            .versus-container .agua-text,
+            .versus-container .tetas-text {
+                font-size: 1.3em !important;
+            }
+
+            .versus-vs {
+                font-size: 1em !important;
+                padding: 8px 16px;
+                transform: rotate(-4deg);
+            }
+
+            /* Layouts de dos columnas pasan a una columna */
+            .reveal section div[style*="display: flex"] {
+                flex-direction: column !important;
+                gap: 10px !important;
+            }
+
+            /* Catálogo de variedades: columna única */
+            .reveal section div[style*="display: flex"] > div {
+                flex: unset !important;
+                width: 100% !important;
+            }
+
+            /* Imágenes del catálogo más pequeñas */
+            .reveal section img[style*="height: 100px"] {
+                height: 70px !important;
+            }
+
+            /* Winner banner */
+            .winner-banner {
+                font-size: 1em !important;
+                padding: 14px 16px;
+                border-radius: 12px;
+                margin-top: 14px;
+                letter-spacing: 0;
+            }
+
+            /* Emoji giant */
+            .emoji-giant {
+                font-size: 1.8em !important;
+                margin: 8px 0;
+            }
+
+            /* Slide final: emojis */
+            .reveal section div[style*="font-size: 2.5em"] {
+                font-size: 1.6em !important;
+            }
+
+            /* Controles más grandes para touch */
+            .reveal .controls {
+                bottom: 8px !important;
+                right: 8px !important;
+            }
+            .reveal .controls button {
+                font-size: 14px !important;
+            }
+
+            /* Bibliografía: texto más pequeño */
+            .reveal ul li[style*="font-size: 0.8em"] {
+                font-size: 0.72em !important;
+            }
+
+            /* Q&A slide */
+            .reveal h2[style*="2.5em"] {
+                font-size: 1.6em !important;
+            }
+        }
+
+        /* Pantallas muy pequeñas (≤ 400px) */
+        @media (max-width: 400px) {
+            .glass-box {
+                padding: 14px 12px;
+                border-radius: 12px;
+            }
+
+            .reveal h1 { font-size: 1.2em !important; }
+            .reveal h2 { font-size: 1.1em !important; }
+            .reveal p, .reveal ul li { font-size: 0.72em !important; }
+
+            .winner-banner { font-size: 0.82em !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -557,7 +686,12 @@
             transition: 'slide',
             backgroundTransition: 'zoom',
             width: 1000,
-            height: 700
+            height: 700,
+            // Responsive scaling
+            minScale: 0.1,
+            maxScale: 2.0,
+            margin: 0.04,
+            disableLayout: false
         });
 
         // El iframe de YouTube maneja el audio solo
